@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ระบบคลังและติดตามงาน (2568)</title>
+    <title>ระบบคลังและติดตามงาน — AvatarSpace V4</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;700&display=swap" rel="stylesheet">
     <!-- SheetJS library for Excel export/import -->
@@ -278,6 +278,11 @@ body.fullscreen-mode .icon-exit-fullscreen {
 
     <!-- Main Container -->
     <div class="w-full p-4 sm:p-6 lg:p-8">
+      <div id="saveFailureBanner" class="hidden sticky top-0 z-[9998] mb-3 p-4 rounded-lg bg-red-100 border-2 border-red-600 text-red-950 shadow-lg">
+        <p class="font-black">⚠️ บันทึกคะแนน/งานลง Firebase ไม่สำเร็จ — อย่าเพิ่งปิดหรือรีเฟรชหน้าเว็บ</p>
+        <p id="saveFailureMessage" class="text-sm mt-1 break-words"></p>
+        <button id="downloadUnsavedGradebookBtn" type="button" class="mt-2 rounded bg-red-800 text-white px-3 py-2 font-bold text-sm">ดาวน์โหลดข้อมูลบนหน้าจอตอนนี้เป็น JSON</button>
+      </div>
         
         <header class="mb-4 flex flex-col sm:flex-row justify-between items-start gap-4">
             <div>
@@ -526,6 +531,18 @@ body.fullscreen-mode .icon-exit-fullscreen {
                                     <button id="customImportBtn" class="bg-cyan-500 hover:bg-cyan-600 text-white font-bold py-2 px-4 rounded-lg shadow">Import (ข้อมูลดิบ)</button>
                                     <input type="file" id="customImportFile" class="hidden" accept=".xlsx, .xls">
                                 </div>
+                            </div>
+
+                            <!-- SAFE-GRADEBOOK-SPACE-001: One-time, opt-in legacy wallet archival. -->
+                            <div id="safeSpaceTools" class="mt-4 border border-amber-300 bg-amber-50 rounded-xl p-3">
+                                <h3 class="font-bold text-amber-900 mb-1">ย้ายรูปเก่าออกจากเอกสารคะแนน — AvatarSpace V4</h3>
+                                <p class="text-xs text-amber-900 mb-3">สำรองคะแนนทั้งหมดก่อน แล้วจึงย้ายรูปโปรไฟล์เก่าออกจากเอกสารคะแนนหลักทีละรูป ตรวจรูปจาก Firebase ให้ตรงทุกภาพก่อนย้ายดัชนีและลบฟิลด์รูปเท่านั้น คะแนน งาน และกระเป๋าแต้มจะไม่ถูกเปลี่ยน โปรดใช้แอปดูงาน V4.8 ก่อนกดขั้นที่ 2</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <button id="safeSpaceBackupBtn" type="button" class="bg-blue-700 hover:bg-blue-800 text-white px-3 py-2 rounded-lg text-sm font-bold">1. สำรองข้อมูล JSON จาก Firebase</button>
+                                    <button id="safeSpaceCompactBtn" type="button" disabled hidden class="hidden">วิธีเก่าปิดใช้งาน</button>
+                                    <button id="safeAvatarMigrateBtn" type="button" disabled class="bg-amber-600 hover:bg-amber-700 text-white px-3 py-2 rounded-lg text-sm font-bold disabled:opacity-40 disabled:cursor-not-allowed">2. ย้ายรูปโปรไฟล์เก่า / กู้พื้นที่</button>
+                                </div>
+                                <p id="safeSpaceStatus" class="mt-2 text-xs text-amber-900 whitespace-pre-wrap" role="status">ยังไม่เริ่มดำเนินการใด ๆ กับข้อมูลจริง</p>
                             </div>
                              <div class="mt-4 border-t pt-3">
                                 <h3 class="text-sm font-semibold mb-2">ตั้งค่าคะแนนเต็ม (สำหรับห้องนี้):</h3>
